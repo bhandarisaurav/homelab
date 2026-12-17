@@ -133,7 +133,7 @@
         container: dozzle
     - Glances:
         icon: glances.png
-        href: http://10.0.0.219:61208/api/4/all
+        href: http://10.0.0.219:61208
         siteMonitor: http://10.0.0.219:61208/api/4/status
         widget:
           type: glances

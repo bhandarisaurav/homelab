@@ -17,7 +17,7 @@ Arcane (`:3552`) manages the stacks from this directory.
 | `uptime-kuma/` | 3001 | Uptime monitoring (v2, SQLite); alerts to ntfy |
 | `scrutiny/` | 8090 | Disk health hub (web + InfluxDB) |
 | `dozzle/` | 8888 | Live Docker logs |
-| `portainer/`, `autoheal/` | — | Not currently deployed |
+| `autoheal/` | — | Not currently deployed |
 
 Other services run in their own LXCs: AdGuard (10.0.0.61), Nginx Proxy Manager (10.0.0.28:81),
 Syncthing (10.0.0.49:8384), Reitti (10.0.0.17:8080), Homebox (10.0.0.4:7745), NetBird (CT 100).
