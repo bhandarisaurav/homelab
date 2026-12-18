@@ -52,3 +52,6 @@ uptime-kuma/data/
 scrutiny/influxdb/
 scrutiny/config/*
 !scrutiny/config/scrutiny.yaml.example
+
+# Couchwand (Apple TV remote): pyatv pairing credentials
+couchwand/data/
