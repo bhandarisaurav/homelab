@@ -108,6 +108,12 @@
         siteMonitor: http://10.0.0.105:8765
         server: local
         container: speedtest-tracker
+    - Couchwand:
+        icon: mdi-remote-tv
+        href: http://10.0.0.105:8095
+        siteMonitor: http://10.0.0.105:8095
+        server: local
+        container: couchwand
 
 - Monitoring:
     - Uptime Kuma:
