@@ -1,0 +1,25 @@
+http:
+  port: 80
+server:
+  cacheDir: /home/filebrowser/data/tmp
+  database:
+    path: /home/filebrowser/data/database.sqlite
+  sources:
+    - path: /HDD
+      name: HDD
+      config:
+        defaultEnabled: true
+    - path: /seagate
+      name: Seagate USB
+      config:
+        defaultEnabled: true
+    - path: /system
+      name: System (read-only)
+      config:
+        defaultEnabled: true
+auth:
+  adminUsername: admin
+  methods:
+    password:
+      enabled: true
+      signup: false

@@ -1,0 +1,25 @@
+services:
+  filebrowser:
+    image: gtstef/filebrowser:stable
+    container_name: filebrowser
+    # Root inside this unprivileged LXC, so it can read every file in the CT
+    # (CT root maps to an unprivileged uid on the Proxmox host).
+    user: "0:0"
+    ports:
+      - "8085:80"
+    environment:
+      FILEBROWSER_CONFIG: /home/filebrowser/config.yaml
+      FILEBROWSER_ADMIN_PASSWORD: ${FILEBROWSER_ADMIN_PASSWORD:?set it in .env}
+      TZ: ${TZ:-America/Toronto}
+    volumes:
+      - ./config.yaml:/home/filebrowser/config.yaml:ro
+      - ./data:/home/filebrowser/data        # database + cache (git-ignored)
+      - /HDD:/HDD                            # data disk: read-write (upload/download/edit)
+      - /seagate:/seagate                    # Seagate USB drive: read-write
+      # System folders, read-only (a plain bind of / is not allowed in an unprivileged LXC)
+      - /root:/system/root:ro                # includes /root/homelab
+      - /etc:/system/etc:ro
+      - /opt:/system/opt:ro
+      - /var/log:/system/var/log:ro
+      - /var/lib/docker/volumes:/system/docker-volumes:ro
+    restart: unless-stopped

@@ -55,3 +55,9 @@ scrutiny/config/*
 
 # Couchwand (Apple TV remote): pyatv pairing credentials
 couchwand/data/
+
+# FileBrowser Quantum: database, cache, auth signing key
+filebrowser/data/
+
+# Immich cache (rebuilt by itself)
+immich-app/cache

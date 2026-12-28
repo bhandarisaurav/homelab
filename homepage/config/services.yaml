@@ -80,6 +80,12 @@
         siteMonitor: http://10.0.0.105:8080
         server: local
         container: stirling-pdf
+    - File Browser:
+        icon: filebrowser-quantum.png
+        href: http://10.0.0.105:8085
+        siteMonitor: http://10.0.0.105:8085/health
+        server: local
+        container: filebrowser
 
 - Life & Tools:
     - Dawarich:

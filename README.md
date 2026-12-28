@@ -18,6 +18,8 @@ Arcane (`:3552`) manages the stacks from this directory.
 | `scrutiny/` | 8090 | Disk health hub (web + InfluxDB) |
 | `dozzle/` | 8888 | Live Docker logs |
 | `couchwand/` | 8095 | Couchwand, the Apple TV web remote (pyatv, host network). Pair in its web UI (sliders icon) or see [github.com/bhandarisaurav/couchwand](https://github.com/bhandarisaurav/couchwand) |
+| `filebrowser/` | 8085 | FileBrowser Quantum web file manager: `/HDD` and `/seagate` (USB drive) read-write, system folders (`/root`, `/etc`, `/opt`, `/var/log`, Docker volumes) read-only. Login `admin`, password from `.env` |
+| `matrix/` | 8099 | Read-only server status page; serves the files that `matrix.py` on the Proxmox host writes to `/HDD/matrix-web` |
 | `autoheal/` | — | Not currently deployed |
 
 Other services run in their own LXCs: AdGuard (10.0.0.61), Nginx Proxy Manager (10.0.0.28:81),
@@ -41,6 +43,7 @@ Secrets are **not** in git. Each stack that needs them has a git-ignored file pl
 | `dawarich/` | `.env` | `.env.example` |
 | `speedtest-tracker/` | `.env` | `.env.example` |
 | `couchwand/` | `.env` (optional token); pairing credentials in `couchwand/data/` (git-ignored, re-pair after rebuild if lost) | `.env.example` |
+| `filebrowser/` | `.env` (admin password); database and signing key in `filebrowser/data/` (git-ignored) | `.env.example` |
 | `immichframe/` | `Config/api.key` | `Config/api.key.example` |
 | `scrutiny/` | `config/scrutiny.yaml` (ntfy topic) | `config/scrutiny.yaml.example` |
 
@@ -60,7 +63,7 @@ Secrets are **not** in git. Each stack that needs them has a git-ignored file pl
 5. Create the ImmichFrame key file: `printf '%s' '<immich-api-key>' > immichframe/Config/api.key`
 6. Start the stacks:
    ```sh
-   for d in immich-app dawarich stirling-pdf immichframe speedtest-tracker uptime-kuma scrutiny dozzle homepage arcane couchwand; do
+   for d in immich-app dawarich stirling-pdf immichframe speedtest-tracker uptime-kuma scrutiny dozzle homepage arcane couchwand filebrowser matrix; do
      (cd "$d" && docker compose up -d)
    done
    ```
