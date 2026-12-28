@@ -74,12 +74,6 @@
         proxmoxNode: homelab
         proxmoxVMID: 107
         proxmoxType: lxc
-    - Stirling PDF:
-        icon: stirling-pdf.png
-        href: http://10.0.0.105:8080
-        siteMonitor: http://10.0.0.105:8080
-        server: local
-        container: stirling-pdf
     - File Browser:
         icon: filebrowser-quantum.png
         href: http://10.0.0.105:8085
@@ -94,13 +88,6 @@
         siteMonitor: http://10.0.0.105:3000
         server: local
         container: dawarich_app
-    - Reitti:
-        icon: mdi-map-marker-path
-        href: http://10.0.0.17:8080
-        siteMonitor: http://10.0.0.17:8080
-        proxmoxNode: homelab
-        proxmoxVMID: 105
-        proxmoxType: lxc
     - Homebox:
         icon: homebox.png
         href: http://10.0.0.4:7745
@@ -122,6 +109,12 @@
         container: couchwand
 
 - Monitoring:
+    - Matrix:
+        icon: mdi-matrix
+        href: http://10.0.0.105:8099
+        siteMonitor: http://10.0.0.105:8099
+        server: local
+        container: matrix
     - Uptime Kuma:
         icon: uptime-kuma.png
         href: http://10.0.0.105:3001
