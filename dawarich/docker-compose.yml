@@ -49,7 +49,7 @@ services:
     # command: postgres -c config_file=/etc/postgresql/postgresql.conf # Use custom config, uncomment if you want to use a custom config
 
   dawarich_app:
-    image: freikin/dawarich:latest
+    image: freikin/dawarich:${DAWARICH_VERSION:-latest}
     container_name: dawarich_app
     volumes:
       - ./dawarich_public:/var/app/public
@@ -116,7 +116,7 @@ services:
           memory: ${APP_MEMORY_LIMIT:-4G}
 
   dawarich_sidekiq:
-    image: freikin/dawarich:latest
+    image: freikin/dawarich:${DAWARICH_VERSION:-latest}
     container_name: dawarich_sidekiq
     volumes:
       - ./dawarich_public:/var/app/public
@@ -144,6 +144,7 @@ services:
       # 3 job threads keep idle memory and DB connections low; raise
       # temporarily for large imports.
       BACKGROUND_PROCESSING_CONCURRENCY: ${BACKGROUND_PROCESSING_CONCURRENCY:-3}
+      TIME_ZONE: ${TIME_ZONE:-Europe/London}
       APPLICATION_PROTOCOL: ${APPLICATION_PROTOCOL:-http}
       PROMETHEUS_EXPORTER_ENABLED: ${PROMETHEUS_EXPORTER_ENABLED:-false}
       SECRET_KEY_BASE: ${SECRET_KEY_BASE:-"CHANGE_ME"}
